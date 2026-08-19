@@ -79,5 +79,11 @@ class AuthService {
     return null;
   }
 
-  bool get isVerified => _auth.currentUser!.emailVerified;
+  /// TEMPORÁRIO (setup/desenvolvimento): quando `true`, o app deixa de exigir
+  /// verificação de e-mail para liberar a HomePage.
+  /// Volte para `false` antes de qualquer build de produção.
+  static const bool kBypassEmailVerification = true;
+
+  bool get isVerified =>
+      kBypassEmailVerification || _auth.currentUser!.emailVerified;
 }
